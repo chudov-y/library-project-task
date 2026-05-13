@@ -2,6 +2,7 @@ MAX_BOOKS_PER_USER = 3
 
 user_books = {}
 
+
 def borrow_book(username, book):
     """Добавить книгу пользователю с учетом лимита."""
     if book is None:

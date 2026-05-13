@@ -1,0 +1,6 @@
+[master]
+ignore = .venv, .idea
+
+[MESSAGE CONTROL]
+disable=
+    C0114

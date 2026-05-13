@@ -1,4 +1,4 @@
-import json, os
+import json
 from pathlib import Path
 from datetime import datetime
 
@@ -16,7 +16,7 @@ def load_books_from_file():
             books_data = json.load(file)
         if not isinstance(books_data, list):
             return "Ошибка: неверный формат файла с книгами."
-    except json.JSONDecodeError as e:
+    except json.JSONDecodeError:
         return "Ошибка: не удалось прочитать JSON."
 
     for book in books_data:
@@ -32,12 +32,13 @@ def load_books_from_file():
     return f"Загружено {len(books_data)} книг(и) из файла."
 
 
-def add_book(title,
-    author):
+def add_book(title, author):
     """Добавить книгу в библиотеку."""
-    book = {"title" : title, "author" : author, "available" : True}
+    book = {"title": title, "author": author, "available": True}
     library_books.append(book)
     return f'Книга "{title}" добавлена в библиотеку.'
+
+
 def list_books():
     """Вывести список всех книг."""
     if not library_books:
@@ -47,6 +48,8 @@ def list_books():
         status = "Доступна" if book["available"] else "Выдана"
         result += f'- {book["title"]} ({book["author"]}) — {status}\n'
     return result
+
+
 def checkout_book(title):
     """Выдать книгу пользователю."""
     for book in library_books:
@@ -54,5 +57,4 @@ def checkout_book(title):
             book["available"] = False
             book["borrowed_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
             return book
-
     return None
